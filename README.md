@@ -1,70 +1,31 @@
-# Getting Started with Create React App
+# GVCC Learning Portal - Video Player
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Objective
+A React-based learning portal built for the GVCC assignment, featuring video playback, persistent bookmarking, and anti-screenshot mechanisms.
 
-## Available Scripts
+## Features Built
+* **Video Player:** Plays learning content with custom restrictions (download disabled, PiP disabled, fullscreen disabled).
+* **Video Bookmarking:** Users can add multiple bookmarks with optional names. Bookmarks are saved persistently using browser `localStorage`. Clicking a bookmark automatically resumes playback from that exact timestamp.
+* **Screenshot & Recording Protection:** Implemented frontend-based mechanisms to discourage and deter content theft.
 
-In the project directory, you can run:
+## Screenshot Protection - Approach & Limitations
+As mentioned in the functional requirements, completely preventing screenshots on a web application is limited by browser sandboxing. Native OS tools (like Snipping Tool or OS screen recorders) cannot be fully blocked by frontend JavaScript. However, to heavily discourage this behavior, I have implemented the following protective measures:
 
-### `npm start`
+1. **Window Focus Blur (Anti-Screen Record):** When the user attempts to open the snipping tool, switches tabs, or activates screen recording software (causing the browser to lose focus), the video is immediately hidden and replaced with a security warning overlay.
+2. **Keyboard Shortcuts:** Blocked the `PrintScreen` key and clipboard actions. Also disabled `Ctrl+S` / `Ctrl+P` combinations to prevent page saving.
+3. **Context Menu Restrictions:** Disabled the right-click context menu to prevent users from easily saving the media file.
+4. **Media Controls Locked:** Restricted the HTML5 video player attributes (`controlsList="nodownload nofullscreen"` and `disablePictureInPicture`) to keep the video bounded within the protected UI.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+*Note: 100% DRM-level protection requires backend media encryption (e.g., Widevine or FairPlay), which falls outside the scope of frontend implementation.*
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
+* Frontend: React.js
+* Storage: LocalStorage API (for persistent bookmarks)
+* Styling: Inline CSS / React Styles
 
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Setup Instructions
+1. Clone this repository to your local machine.
+2. Navigate into the project directory: `cd learning-portal`
+3. Install the required dependencies: `npm install`
+4. Start the development server: `npm start`
+5. Open `http://localhost:3000` in your browser to view the application.
